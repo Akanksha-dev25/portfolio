@@ -1,1 +1,341 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akanksha Jaiswal | HR Analyst</title>
+<meta name="description" content="Akanksha Jaiswal - HR Analyst in People Operations and Talent Acquisition. HR automation, SuccessFactors, Workable ATS and HR analytics.">
+<style>
+  :root{
+    --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --primary:#4f46e5; --primary-dark:#4338ca; --soft:#eef2ff; --border:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+  nav .container{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;font-size:1.15rem;color:var(--primary)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{font-size:.92rem;color:var(--muted);font-weight:500;transition:.2s}
+  nav ul a:hover{color:var(--primary)}
+  .menu-btn{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--primary);line-height:1}
+
+  /* HERO */
+  .hero{padding:70px 0 50px}
+  .hero .container{display:flex;align-items:center;gap:50px;flex-wrap:wrap;justify-content:center}
+  .photo{width:220px;height:220px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 30px rgba(79,70,229,.25);background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo span{font-size:3.5rem;font-weight:700;color:var(--primary)}
+  .hero-text{flex:1;min-width:280px}
+  .hello{color:var(--primary);font-weight:600;letter-spacing:.5px}
+  .hero-text h1{font-size:2.7rem;line-height:1.2;margin:6px 0}
+  .role{font-size:1.15rem;color:var(--muted);margin-bottom:18px}
+  .hero-text p.intro{max-width:540px;color:var(--muted);margin-bottom:24px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:11px 24px;border-radius:8px;font-weight:600;font-size:.95rem;transition:.2s;display:inline-block}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary)}
+  .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+  .stat b{display:block;font-size:1.3rem;color:var(--primary)}
+  .stat small{color:var(--muted)}
+
+  /* SECTIONS */
+  section{padding:55px 0}
+  .title{font-size:1.7rem;margin-bottom:28px;position:relative;padding-bottom:10px}
+  .title::after{content:"";position:absolute;left:0;bottom:0;width:50px;height:4px;border-radius:4px;background:var(--primary)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+
+  /* SKILLS */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skills span{background:var(--soft);color:var(--primary-dark);padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:500}
+  .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+  .tech-grid .card h4{color:var(--primary);margin-bottom:6px;font-size:1rem}
+  .tech-grid .card p{font-size:.9rem;color:var(--muted)}
+
+  /* TIMELINE */
+  .timeline{border-left:3px solid var(--border);padding-left:26px}
+  .job{position:relative;margin-bottom:28px}
+  .job::before{content:"";position:absolute;left:-35px;top:28px;width:15px;height:15px;border-radius:50%;background:var(--primary);border:3px solid var(--bg)}
+  .job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .job h3{font-size:1.1rem}
+  .company{color:var(--primary);font-weight:600}
+  .date{color:var(--muted);font-size:.88rem;background:var(--soft);padding:3px 12px;border-radius:999px;height:fit-content}
+  .job ul{margin-top:12px;padding-left:18px}
+  .job li{margin-bottom:7px;color:#334155;font-size:.95rem}
+
+  /* PROJECTS */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .project{transition:.25s}
+  .project:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(79,70,229,.12)}
+  .project h3{margin-bottom:4px;color:var(--primary-dark);font-size:1.05rem}
+  .project .year{display:inline-block;font-size:.8rem;color:var(--muted);background:var(--soft);padding:2px 10px;border-radius:999px;margin-bottom:10px}
+  .project p{color:var(--muted);font-size:.93rem}
+
+  /* EDU / CERT */
+  .list li{margin-bottom:10px;list-style:none;padding-left:26px;position:relative;font-size:.95rem}
+  .list li::before{content:"✔";position:absolute;left:0;color:var(--primary);font-weight:700}
+  .edu h3{font-size:1.05rem}
+  .edu .sub{color:var(--muted);font-size:.93rem}
+
+  /* CONTACT */
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:540px;margin:0 auto 24px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:30px}
+
+  @media(max-width:700px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--border);padding:8px 20px}
+    nav ul.open{display:flex}
+    nav ul li{padding:10px 0;border-bottom:1px solid var(--border)}
+    nav ul li:last-child{border-bottom:none}
+    .hero-text h1{font-size:2.1rem}
+    .hero .container{text-align:center}
+    .btns{justify-content:center}
+    .hero-text p.intro{margin-left:auto;margin-right:auto}
+    .timeline{padding-left:18px}
+    .job::before{left:-27px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#home" class="logo">Akanksha Jaiswal</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <ul id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="photo">
+      <img src="profile.jpg" alt="Akanksha Jaiswal"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span style="display:none">AJ</span>
+    </div>
+    <div class="hero-text">
+      <p class="hello">Hello, I'm</p>
+      <h1>Akanksha Jaiswal</h1>
+      <p class="role">HR Analyst – People Operations &amp; Talent Acquisition</p>
+      <p class="intro">HR professional who builds Google Apps Script, VBA and Python automations to replace manual HR work, and delivers HR analytics that help leadership make decisions.</p>
+      <div class="btns">
+        <a href="resume.pdf" class="btn btn-primary" download>Download Resume</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+      <p>I am an HR professional with two years at Innovaccer across people operations, talent acquisition and HR compliance, progressing from apprentice to full-time HR Analyst. I build Google Apps Script, VBA and Python automations, often AI-assisted, that replace manual HR work in offer and exit letters, policy governance, attendance and timesheet validation, payroll checks, and onboarding and offboarding. I am hands-on with SuccessFactors and Workable ATS, deliver HR analytics for leadership, and work closely with Payroll, Finance, Legal, IT and business teams.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2 Years</b><small>at Innovaccer</small></div>
+      <div class="stat"><b>24 Policies</b><small>Tracked &amp; Automated</small></div>
+      <div class="stat"><b>SuccessFactors</b><small>&amp; Workable ATS</small></div>
+      <div class="stat"><b>Automation</b><small>Apps Script, VBA, Python</small></div>
+    </div>
+
+    <h2 class="title" style="margin-top:50px">Core Competencies</h2>
+    <div class="skills">
+      <span>Offer, CTC &amp; Compensation Administration</span>
+      <span>Onboarding &amp; Offboarding Operations</span>
+      <span>HR Policy Governance &amp; Compliance</span>
+      <span>Attendance, Timesheet &amp; Payroll Validation</span>
+      <span>Talent Acquisition &amp; ATS Management</span>
+      <span>HRIS (SuccessFactors) Requirements</span>
+      <span>HR Analytics &amp; Executive Reporting</span>
+      <span>Employee Letters &amp; Documentation</span>
+      <span>HR Process Automation</span>
+      <span>Stakeholder Management &amp; OKR Alignment</span>
+    </div>
+
+    <div class="tech-grid">
+      <div class="card"><h4>HR Systems</h4><p>SAP SuccessFactors, Workable ATS, HRIS Platforms, Odoo ERP</p></div>
+      <div class="card"><h4>Automation</h4><p>Google Apps Script, VBA Macros, Python, AI-assisted workflow automation</p></div>
+      <div class="card"><h4>Analytics</h4><p>Advanced Excel (VLOOKUP, PivotTables, Slicers), Google Sheets, Power BI</p></div>
+      <div class="card"><h4>Collaboration</h4><p>Slack, Gmail, Google Workspace, Microsoft Teams, ClickUp, SharePoint</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="title">Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="job card">
+        <div class="job-head">
+          <div>
+            <h3>HR Analyst – People Operations &amp; Talent Acquisition</h3>
+            <div class="company">Innovaccer, Noida</div>
+          </div>
+          <span class="date">Dec 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Automated bulk offer, appointment and relieving letters with Google Apps Script, including CTC breakdowns.</li>
+          <li>Built a Policy Review Tracker for 24 policies with automated reminders, uncovering 13 overdue reviews.</li>
+          <li>Validate attendance, timesheet, leave, comp-off and night-shift pay data before payroll and billing.</li>
+          <li>Analysed 2026 referral-bonus and payroll data for leadership approval.</li>
+          <li>Run India onboarding and exits, including document checks, a joinee tracker and automated exit alerts.</li>
+          <li>Drafted HR policies and built a policy rollout deck with a facilitation script.</li>
+          <li>Compiled a prioritised SuccessFactors requirements list for the implementation partner.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <div class="job-head">
+          <div>
+            <h3>HR Apprentice – Talent Acquisition &amp; Operations</h3>
+            <div class="company">Innovaccer, Noida</div>
+          </div>
+          <span class="date">Dec 2024 – Nov 2025</span>
+        </div>
+        <ul>
+          <li>Prepared offer letters with CTC components aligned to organisational compensation policy.</li>
+          <li>Led migration to Workable ATS, configuring the system and training hiring managers and TA teams.</li>
+          <li>Produced analytics on attrition, hiring efficiency, performance and budget for ELT decision-making, and supported quarterly HR OKRs.</li>
+          <li>Developed HR policies for hiring, employee relations and relocation compliance.</li>
+          <li>Automated recurring HR tasks with Google Apps Script and VBA macros, using AI tools to speed up delivery.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <div class="job-head">
+          <div>
+            <h3>Project Executive</h3>
+            <div class="company">GeoTechnoSoft, Noida</div>
+          </div>
+          <span class="date">Jul 2024 – Sep 2024</span>
+        </div>
+        <ul>
+          <li>Managed stakeholder engagement and ran weekly cross-functional meetings for project alignment.</li>
+          <li>Streamlined business operations through Odoo ERP integration, improving workflows and system efficiency.</li>
+          <li>Led team initiatives focused on employee engagement and performance.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <div class="job-head">
+          <div>
+            <h3>HR Recruiter Intern</h3>
+            <div class="company">Intileo Technologies (Remote)</div>
+          </div>
+          <span class="date">Jan 2023 – May 2023</span>
+        </div>
+        <ul>
+          <li>Coordinated virtual recruitment and maintained candidate tracking in Excel and Google Workspace.</li>
+          <li>Analysed operational data and ensured documentation compliance across the recruitment lifecycle.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="title">Key Projects</h2>
+    <div class="grid2">
+      <div class="card project">
+        <h3>Policy Review Tracker &amp; Automation</h3>
+        <span class="year">2026</span>
+        <p>Central tracker for 24 policies with one-click stakeholder emails, change logging, status colour-coding and daily review reminders through Google Apps Script.</p>
+      </div>
+      <div class="card project">
+        <h3>HR Letter Automation Suite</h3>
+        <span class="year">2025–26</span>
+        <p>Apps Script tools that generate offer, appointment and relieving letters from Google Sheets and Docs templates, reducing manual drafting and errors.</p>
+      </div>
+      <div class="card project">
+        <h3>Attendance, Timesheet &amp; Payroll Validation</h3>
+        <span class="year">2025–26</span>
+        <p>Repeatable monthly analyses of timesheets, leave, comp-off and night-shift payments, with summaries for payroll and client billing.</p>
+      </div>
+      <div class="card project">
+        <h3>ATS Migration &amp; HR Executive Dashboard</h3>
+        <span class="year">2024–25</span>
+        <p>Led the move to Workable ATS and built a dashboard on performance, attrition, hiring and budget for leadership reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2 class="title">Education</h2>
+    <div class="card edu">
+      <h3>Bachelor of Business Administration (BBA) <span class="date" style="float:right">2021 – 2024</span></h3>
+      <p class="sub">Shikshapeeth College of Management and Technology, Delhi | CGPA: 7.5/10</p>
+      <p class="sub" style="margin-top:8px">12th Commerce – 89% (2021) &nbsp;|&nbsp; 10th – 80% (2019)</p>
+    </div>
+
+    <h2 class="title" style="margin-top:45px">Certifications &amp; Achievements</h2>
+    <div class="card">
+      <ul class="list">
+        <li>Diploma in Human Resource Management – Udemy</li>
+        <li>IT Help Desk Certification – IDEMIA India Foundation</li>
+        <li>Represented GeoTechnoSoft at Odoo Community Days 2024 – Gandhinagar</li>
+        <li>Devpost Hackathon Reviewer (2024-25)</li>
+        <li>2nd Prize – Inter-College Chess Competition (2023)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="title" style="display:inline-block">Let's Connect</h2>
+    <p>Open to HR operations, people operations, talent acquisition and HR automation opportunities. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:jaiswal.akanksha2004@gmail.com">Email Me</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/akanksha-jaiswal-a58bbb216" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="tel:+919868577190">+91-9868577190</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Akanksha Jaiswal · Noida, Uttar Pradesh</footer>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => links.classList.remove('open'))
+  );
+</script>
+
+</body>
+</html>
